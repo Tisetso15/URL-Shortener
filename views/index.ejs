@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 URL Shortener</h1>
+        <p>Paste your long URL below and get a short one instantly.</p>
+
+        <form action="/shorten" method="POST">
+            <input type="url" name="originalUrl" placeholder="https://example.com/very/long/url" required>
+            <button type="submit">Shorten!</button>
+        </form>
+
+        <!-- This is where the magic happens: if 'shortUrl' exists, show it -->
+        <% if (shortUrl) { %>
+            <div class="result">
+                <p>✅ Your short URL is ready:</p>
+                <a href="<%= shortUrl %>" target="_blank"><%= shortUrl %></a>
+                <button onclick="copyToClipboard('<%= shortUrl %>')">Copy</button>
+            </div>
+        <% } %>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard!');
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+    </script>
+</body>
+</html>
